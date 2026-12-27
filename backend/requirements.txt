@@ -4,3 +4,4 @@ psycopg[binary,pool]
 celery[redis]
 confluent-kafka
 openai
+neo4j
