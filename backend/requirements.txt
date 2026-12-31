@@ -5,3 +5,4 @@ celery[redis]
 confluent-kafka
 openai
 neo4j
+pyyaml

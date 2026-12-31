@@ -1,0 +1,102 @@
+
+repo_commit: "312df1f"
+
+questions:
+
+questions:
+  - id: q01
+    change: "AddItemRequest.user_id changes from string to int64"
+    direct:
+      - service: cart
+        file: src/cart/src/services/CartService.cs
+        line: 36
+      - service: frontend
+        file: src/frontend/pages/api/cart.ts
+        line: 37
+    indirect:
+      - service: load-generator
+        file: src/load-generator/locustfile.py
+        line: 191
+      - service: shared
+        file: src/shared/tools.py
+        line: 62
+      - service: react-native-app
+        file: src/react-native-app/gateways/Api.gateway.ts
+        line: 40
+
+  - id: q02
+    change: "GetCartRequest.user_id changes from string to int64"
+    direct:
+      - service: cart
+        file: src/cart/src/services/CartService.cs
+        line: 56
+      - service: checkout
+        file: src/checkout/main.go
+        line: 458
+      - service: frontend
+        file: src/frontend/pages/api/cart.ts
+        line: 17
+    indirect:
+      - service: react-native-app
+        file: src/react-native-app/gateways/Api.gateway.ts
+        line: 31
+      - service: shared
+        file: src/shared/tools.py
+        line: 79
+
+  - id: q03
+    change: "ListRecommendationsRequest.user_id changes from string to int64"
+    direct:
+      - service: frontend
+        file: src/frontend/gateways/rpc/Recommendations.gateway.ts
+        line: 14
+    indirect: []
+
+  - id: q04
+    change: "EmptyCartRequest.user_id changes from string to int64"
+    direct:
+      - service: cart
+        file: src/cart/src/services/CartService.cs
+        line: 74
+      - service: checkout
+        file: src/checkout/main.go
+        line: 466
+      - service: frontend
+        file: src/frontend/pages/api/cart.ts
+        line: 45
+    indirect:
+      - service: react-native-app
+        file: src/react-native-app/gateways/Api.gateway.ts
+        line: 47
+      - service: shared
+        file: src/shared/tools.py
+        line: 87
+
+  - id: q05
+    change: "PlaceOrderRequest.user_id changes from string to int64"
+    direct:
+      - service: checkout
+        file: src/checkout/main.go
+        line: 196
+      - service: frontend
+        file: src/frontend/gateways/rpc/Checkout.gateway.ts
+        line: 12
+      - service: frontend
+        file: src/frontend/pages/api/checkout.ts
+        line: 24
+    indirect:
+      - service: frontend
+        file: src/frontend/components/Cart/CartDetail.tsx
+        line: 39
+      - service: react-native-app
+        file: src/react-native-app/app/(tabs)/cart.tsx
+        line: 54
+      - service: react-native-app
+        file: src/react-native-app/gateways/Api.gateway.ts
+        line: 79
+      - service: load-generator
+        file: src/load-generator/locustfile.py
+        line: 201
+      - service: shared
+        file: src/shared/tools.py
+        line: 140
