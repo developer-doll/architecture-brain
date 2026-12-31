@@ -106,14 +106,28 @@ def _parser_for(path: Path):
 def parse_manifests(root: Path, graph: Graph) -> None:
     for path in sorted((root / "src").rglob("*")):
         parts = path.relative_to(root).parts
+
         if len(parts) < 3 or SKIP & set(parts[2:-1]) or not path.is_file():
             continue
+
         parser = _parser_for(path)
+
         if parser is None:
             continue
-        text = path.read_text(encoding="utf-8-sig", errors="replace")
+
+        text = path.read_text(
+            encoding="utf-8-sig",
+            errors="replace"
+        )
+
         owner = graph.component(parts[1])
         rel_path = "/".join(parts)
+
         for ecosystem, name, line in parser(text, text.splitlines()):
-            graph.edge(owner, "DEPENDS_ON", graph.node("library", f"{ecosystem}:{name}"),
-                       rel_path, line)
+            graph.edge(
+                owner,
+                "DEPENDS_ON",
+                graph.node("library", f"{ecosystem}:{name}"),
+                rel_path,
+                line
+            )
